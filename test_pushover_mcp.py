@@ -17,6 +17,7 @@ from pushover_mcp import (
     MESSAGES_API,
     SOUNDS_API,
     Priority,
+    mcp,
     _credentials,
     _FALLBACK_SOUNDS,
     _load_sounds,
@@ -140,3 +141,8 @@ async def test_send_notification_requires_credentials(
     monkeypatch.delenv("PUSHOVER_USER", raising=False)
     with pytest.raises(RuntimeError):
         await send_notification("hello")
+
+
+def test_streamable_http_app_builds() -> None:
+    """The HTTP transport (MCP_TRANSPORT=streamable-http) wires up without error."""
+    assert mcp.streamable_http_app() is not None

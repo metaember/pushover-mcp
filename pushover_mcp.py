@@ -19,7 +19,13 @@ logging.getLogger("httpx").setLevel(logging.WARNING)
 MESSAGES_API = "https://api.pushover.net/1/messages.json"
 SOUNDS_API = "https://api.pushover.net/1/sounds.json"
 
-mcp = FastMCP("pushover")
+mcp = FastMCP(
+    "pushover",
+    # host/port only matter for HTTP transport; see main(). Defaults to loopback
+    # so HTTP mode isn't exposed by accident; the Docker image sets 0.0.0.0.
+    host=os.environ.get("MCP_HOST", "127.0.0.1"),
+    port=int(os.environ.get("MCP_PORT", "8000")),
+)
 
 
 class Priority(str, Enum):
@@ -152,8 +158,18 @@ async def send_notification(
 
 
 def main() -> None:
-    """Run the MCP server over stdio."""
-    mcp.run()
+    """Run the server.
+
+    Defaults to stdio (local use / Claude Desktop). Set
+    MCP_TRANSPORT=streamable-http to serve over HTTP instead, on MCP_HOST:MCP_PORT
+    at path /mcp (default 127.0.0.1:8000) — useful for running as a container that
+    an HTTP-capable MCP client connects to.
+    """
+    transport = os.environ.get("MCP_TRANSPORT", "stdio")
+    if transport == "stdio":
+        mcp.run()
+    else:
+        mcp.run(transport=transport)
 
 
 if __name__ == "__main__":

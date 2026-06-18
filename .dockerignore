@@ -1,0 +1,10 @@
+.git/
+.github/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+test_pushover_mcp.py
+README.md
+LICENSE
