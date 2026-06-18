@@ -1,0 +1,24 @@
+[project]
+name = "pushover-mcp"
+version = "0.1.0"
+description = "A tiny MCP server for sending Pushover push notifications."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=1.2.0",
+    "httpx>=0.27",
+]
+license = { text = "MIT" }
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "respx>=0.21",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
